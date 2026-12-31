@@ -32,6 +32,12 @@ bun run build
 
 GitHub Actions 在 Linux amd64 / arm64 镜像构建中执行类型检查、测试和生产构建；PR 只验证，`main` 通过后发布镜像。构建流程见 [部署说明](DEPLOYMENT.md)。
 
+## 2026-12-31 依赖升级
+
+- WSL Ubuntu x64 / Bun 1.4.2 冻结安装、类型检查、185 项测试与生产构建通过。Compose 配置解析通过，Watchtower 1.26.0 镜像清单包含 linux/amd64 和 linux/arm64。未在本地启动容器或执行自动更新。
+- Windows x64 / Bun 1.4.4 类型检查通过。临时在 Svelte 组件中给 number 变量赋字符串，检查器报告类型错误，随后移除该组件。升级 Watchtower 时，Windows 的超限导入测试在等待 HTTP 413 时收到 ECONNRESET，184 项通过、1 项失败。未放宽断言。
+- 未改动界面或剧情，未执行浏览器回归。
+
 ## 2026-11-10 合并主线同步优化并解决冲突
 
 - 将主线 `ca11f41` 的按房间 16 ms 广播合并、重复快照过滤、250 ms 缓存合并与 Windows 路径修复合入状态/恢复分支；README、架构与历史验证记录保留双方内容，不以选取单侧覆盖冲突。

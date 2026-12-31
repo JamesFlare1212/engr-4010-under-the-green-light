@@ -2,26 +2,27 @@
 
 ## 版本来源
 
-以下为 **2026-11-03 的仓库版本快照**，不是上游最新版本清单：
+以下为 **2026-12-31 的仓库版本快照**，不是上游最新版本清单：
 
-- `package.json` 声明直接依赖和允许的版本范围；例如 `svelte: ^5.46.0` 不表示当前安装的是 5.46.0。
+- `package.json` 声明直接依赖和允许的版本范围；例如 `svelte: ^5.59.2` 不表示当前安装的是 5.59.2。
 - `bun.lock` 固定实际解析版本。开发、CI 和生产安装均使用 `bun install --frozen-lockfile`，切换分支或拉取依赖更新后也应重新执行，避免沿用旧的 `node_modules`。
 - Bun 运行时由本机安装或 `Dockerfile` 的 `BUN_VERSION` 决定；`@types/bun` 只是类型声明，不会升级运行时或容器镜像。
-- 以下本地检查使用 Linux x64 / Bun 1.4.4；Dockerfile 与 CI 镜像构建默认仍使用 `oven/bun:1.4.2-alpine`。本地通过不能替代容器与其他平台验证，详见 [验证记录](QA.md)。
+- 本轮检查使用 WSL Ubuntu x64 / Bun 1.4.2；Dockerfile 与 CI 镜像构建默认仍使用 `oven/bun:1.4.2-alpine`。本地通过不能替代容器与其他平台验证，详见 [验证记录](QA.md)。
 
 ## 应用直接依赖
 
 | 包 | `package.json` 范围 | `bun.lock` 实际版本 | 用途 |
 | --- | --- | --- | --- |
 | `zod` | `^4.3.0` | 4.6.7 | 唯一生产依赖；命令、设置与存档验证 |
-| `svelte` | `^5.46.0` | 5.57.2 | 前端界面 |
-| `vite` | `^8.3.5` | 8.3.5 | 开发服务与生产构建 |
-| `@sveltejs/vite-plugin-svelte` | `^6.2.1` | 6.2.4 | Svelte 编译与 Vite 集成 |
-| `tailwindcss` | `^4.1.18` | 4.3.3 | 样式生成 |
-| `@tailwindcss/vite` | `^4.1.18` | 4.3.3 | Tailwind CSS 的 Vite 集成 |
-| `typescript` | `^5.9.3` | 5.9.3 | TypeScript 类型检查 |
-| `svelte-check` | `^4.3.4` | 4.7.7 | Svelte 与前端类型检查 |
-| `@types/bun` | `^1.4.4` | 1.4.4 | Bun 类型声明，不是 Bun 运行时 |
+| `svelte` | `^5.59.2` | 5.59.2 | 前端界面 |
+| `vite` | `^8.4.0` | 8.4.0 | 开发服务与生产构建 |
+| `@sveltejs/vite-plugin-svelte` | `^7.3.2` | 7.3.2 | Svelte 编译与 Vite 集成 |
+| `tailwindcss` | `^4.3.5` | 4.3.5 | 样式生成 |
+| `@tailwindcss/vite` | `^4.3.5` | 4.3.5 | Tailwind CSS 的 Vite 集成 |
+| `typescript` | `^6.0.3` | 6.0.3 | Svelte 检查器使用的 TypeScript API |
+| `@typescript/native` | `npm:typescript@7.0.2` | 7.0.2 | 前端与服务端原生类型检查 |
+| `svelte-check` | `^4.7.8` | 4.7.8 | Svelte 与前端类型检查 |
+| `@types/bun` | `^1.4.5` | 1.4.5 | Bun 类型声明，不是 Bun 运行时 |
 | `qrcode` | `^1.5.4` | 1.5.4 | 邀请二维码 |
 | `@types/qrcode` | `^1.5.6` | 1.5.6 | 二维码库类型声明 |
 | `@fortawesome/free-solid-svg-icons` | `^7.3.1` | 7.3.1 | 按需打包的 Font Awesome Free 实心图标 |
@@ -29,23 +30,19 @@
 
 除 Zod 外，上述包均列入 `devDependencies`。前端运行所需代码、图标和字体在构建时进入 `dist`；生产服务端通过 `bun install --frozen-lockfile --production` 只安装 Zod。HTTP、WebSocket、SQLite 和测试运行器使用 Bun 内置支持，不另装 Express、`ws` 或 SQLite 驱动。资源署名与许可见 [来源与许可](SOURCES.md)。
 
-## 本地额外包清理
+## 2026-11-03 本地额外包清理
 
-2026-11-03 核查确认，上述 13 个直接依赖均有代码、配置或检查命令使用，未删除仍在使用的包。本地 `node_modules` 中另外存在锁文件之外的 Rollup、esbuild、Prettier、Svelte 格式化插件、TypeScript 原生平台包及相关二进制，共 9 个额外包；已定向删除这些包及对应的 3 个命令链接。另清理 Svelte 与 Tailwind 子目录中两份与根目录逐文件一致的 `magic-string` 0.30.21 重复副本，保留根目录的必需包。仓库外的干净安装也确认不需要这些额外包和重复副本即可完成检查、61 项测试和构建。
+2026-11-03 核查确认，当时的 13 个直接依赖均有代码、配置或检查命令使用，未删除仍在使用的包。本地 `node_modules` 中另外存在锁文件之外的 Rollup、esbuild、Prettier、Svelte 格式化插件、TypeScript 原生平台包及相关二进制，共 9 个额外包；已定向删除这些包及对应的 3 个命令链接。另清理 Svelte 与 Tailwind 子目录中两份与根目录逐文件一致的 `magic-string` 0.30.21 重复副本，保留根目录的必需包。仓库外的干净安装也确认不需要这些额外包和重复副本即可完成检查、61 项测试和构建。
 
 冻结安装会同步锁定版本，但不保证清除已有目录中的所有额外安装。清理时应核对实际包与锁文件，并同步处理属于这些包的命令链接；不要因为当前机器不用，就删除锁文件中为其他平台保留的可选依赖。
 
 本次清理后执行 `bun install --lockfile-only --ignore-scripts` 重新核对锁文件，再用 `bun install --frozen-lockfile` 与 `bun run verify` 验证。由于额外包原本不在 `bun.lock` 中，锁文件内容保持不变；未为制造差异而升级依赖、添加覆盖规则或重构 Tailwind。
 
-## Vite 8 兼容性提示
+## 构建和类型检查兼容性
 
-当前构建使用 Vite 8.3.5，锁定的 Rolldown 为 1.2.15。注意插件声明与实际检查是两回事：
-
-- `@tailwindcss/vite` 4.3.3 的 `peerDependencies.vite` 已包含 Vite 8。
-- `@sveltejs/vite-plugin-svelte` 6.2.4 的 Vite peer 范围仍为 `^6.3.0 || ^7.0.0`；其间接依赖 `@sveltejs/vite-plugin-svelte-inspector` 5.0.2 也未声明 Vite 8。
-- 当前 Svelte 插件在类型检查、构建和开发代理测试启动时会输出 Vite 8 支持为实验性的提示，关联 [上游问题 #1143](https://github.com/sveltejs/vite-plugin-svelte/issues/1143)。
-
-2026-11-03 的本地类型检查、61 项测试和生产构建均通过，但这不表示上述插件已正式声明兼容，也不等于完整浏览器回归。后续升级应同时核查 Svelte 插件与 inspector 的 peer 范围、开发热更新、HTTP / WebSocket 代理和生产构建，不能仅凭安装成功判定兼容。
+- `@tailwindcss/vite` 4.3.5 与 `@sveltejs/vite-plugin-svelte` 7.3.2 均声明支持 Vite 8。后者要求 Svelte ^5.46.4。
+- `svelte-check` 4.7.8 需要 TypeScript 6 提供 JavaScript API。按其双版本方案，开发依赖另以 `@typescript/native` 为别名安装 TypeScript 7.0.2。前端检查通过 `--tsgo` 启用原生编译器，服务端检查直接调用别名中的入口，避免两个包的同名 `tsc` 命令产生歧义。
+- `.svelte-check/` 是本地生成的检查文件，不提交，也不复制到 Docker 构建上下文。若删除或重命名组件后仍收到旧文件的诊断，可清理 `.svelte-check/svelte/` 中对应的生成文件，再运行 `bun run check`。升级检查器后应重新验证组件类型错误能被检出。
 
 ## 部署与 CI 依赖
 
@@ -54,7 +51,7 @@
 | 配置 | 当前版本 / 设置 | 来源 |
 | --- | --- | --- |
 | Bun 基础镜像 | `oven/bun:1.4.2-alpine` | `Dockerfile` 的 `BUN_VERSION=1.4.2` |
-| Watchtower | `nickfedor/watchtower:1.23.2` | `compose.yaml` |
+| Watchtower | `nickfedor/watchtower:1.26.0` | `compose.yaml` |
 | Checkout | `actions/checkout@v7` | `.github/workflows/publish-image.yaml` |
 | QEMU | `docker/setup-qemu-action@v4` | 同上 |
 | Buildx | `docker/setup-buildx-action@v4` | 同上 |

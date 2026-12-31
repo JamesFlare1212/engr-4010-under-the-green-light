@@ -5,6 +5,7 @@ node_modules/
 dist/
 coverage/
 .vite/
+.svelte-check/
 
 # Local configuration and credentials
 .env
