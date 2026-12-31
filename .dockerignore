@@ -9,6 +9,7 @@ dist
 data
 backups
 .vite
+.svelte-check
 docs
 tmp
 previews

@@ -2,7 +2,7 @@
 
 ## 应用边界
 
-前端为 Svelte 5 单页应用，使用 Vite 8（Rolldown）构建与 Tailwind CSS 4。Bun 提供 HTTP、WebSocket 和构建后的静态资源；`bun:sqlite` 存储场次、凭证摘要和命令去重记录。具体锁定版本、Bun 运行时与类型包的区别，以及 Svelte 插件对 Vite 8 的实验性支持限制见 [依赖与工具链](DEPENDENCIES.md)。
+前端为 Svelte 5 单页应用，使用 Vite 8（Rolldown）构建与 Tailwind CSS 4。Bun 提供 HTTP、WebSocket 和构建后的静态资源；`bun:sqlite` 存储场次、凭证摘要和命令去重记录。具体锁定版本、Bun 运行时与类型包的区别，以及 Svelte 检查器的双版本 TypeScript 配置见 [依赖与工具链](DEPENDENCIES.md)。
 
 运行依赖仅为 Zod。Svelte、二维码、图标和字体与构建 / 类型检查工具一起列为开发依赖，构建后通过 `dist` 提供给浏览器。Docker 运行阶段使用 `bun install --frozen-lockfile --production`，不安装前端或开发工具。
 
