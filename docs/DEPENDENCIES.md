@@ -15,7 +15,7 @@
 | --- | --- | --- | --- |
 | `zod` | `^4.3.0` | 4.6.7 | 唯一生产依赖；命令、设置与存档验证 |
 | `svelte` | `^5.59.2` | 5.59.2 | 前端界面 |
-| `vite` | `^8.3.8` | 8.3.8 | 开发服务与生产构建 |
+| `vite` | `^8.4.0` | 8.4.0 | 开发服务与生产构建 |
 | `@sveltejs/vite-plugin-svelte` | `^7.3.2` | 7.3.2 | Svelte 编译与 Vite 集成 |
 | `tailwindcss` | `^4.3.5` | 4.3.5 | 样式生成 |
 | `@tailwindcss/vite` | `^4.3.5` | 4.3.5 | Tailwind CSS 的 Vite 集成 |
@@ -42,7 +42,7 @@
 
 - `@tailwindcss/vite` 4.3.5 与 `@sveltejs/vite-plugin-svelte` 7.3.2 均声明支持 Vite 8。后者要求 Svelte ^5.46.4。
 - `svelte-check` 4.7.8 需要 TypeScript 6 提供 JavaScript API。按其双版本方案，开发依赖另以 `@typescript/native` 为别名安装 TypeScript 7.0.2。前端检查通过 `--tsgo` 启用原生编译器，服务端检查直接调用别名中的入口，避免两个包的同名 `tsc` 命令产生歧义。
-- `.svelte-check/` 是本地生成的检查文件，不提交，也不复制到 Docker 构建上下文。升级检查器后应重新验证组件类型错误能被检出。
+- `.svelte-check/` 是本地生成的检查文件，不提交，也不复制到 Docker 构建上下文。若删除或重命名组件后仍收到旧文件的诊断，可清理 `.svelte-check/svelte/` 中对应的生成文件，再运行 `bun run check`。升级检查器后应重新验证组件类型错误能被检出。
 
 ## 部署与 CI 依赖
 
